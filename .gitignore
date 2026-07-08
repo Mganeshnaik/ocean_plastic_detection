@@ -1,0 +1,6 @@
+backend/venv/
+frontend/node_modules/
+dataset/
+__pycache__/
+*.pyc
+predictions.db

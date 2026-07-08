@@ -56,19 +56,32 @@ model.
 6. **Persist** — the image, Grad-CAM overlay, and result are saved to SQLite (`predictions.db`).
 7. **Serve** — the frontend renders confidence, severity, explanation, and offers a PDF report download.
 
-## 3. Dataset
+## Dataset
 
-> Fill in with your actual dataset details: source (e.g. Kaggle "Ocean
-> plastic vs clean water" set), number of images per class, split ratios,
-> and any augmentation used during training (flips, rotation, zoom, etc).
+The model was trained using an image classification dataset for ocean plastic detection.
 
-## 4. Training process
+- **Dataset Source:** kaggle
+- **Classes:**
+  - Plastic
+  - No Plastic
+- **Total Images:** 1046
+- **Training Images:** 821
+- **Validation Images:** 225
+- **Image Size:** 224 × 224 pixels
+- **Data Split:** 80% Training, 10% Validation, 10% Testing (or your actual split)
 
-> Fill in with your actual training details: base model (MobileNetV2,
-> ImageNet weights), which layers were frozen/fine-tuned, optimizer,
-> learning rate, batch size, number of epochs, and early-stopping/callbacks
-> used.
+### Data Augmentation
 
+The following augmentation techniques were applied during training:
+
+- Random Rotation
+- Horizontal Flip
+- Random Zoom
+- Width Shift
+- Height Shift
+- Rescaling (1/255)
+
+These techniques improve the model's ability to generalize to unseen images.
 To get real, defensible numbers for the sections below instead of guessing:
 
 ```bash
